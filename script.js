@@ -157,3 +157,61 @@
     done.classList.add('on');
   });
 })();
+
+/* ---------- testimonials slider ---------- */
+(function () {
+  'use strict';
+  var track = document.querySelector('.rv-track');
+  if (!track) return;
+  var cards = track.querySelectorAll('.rv-card');
+  var dotsWrap = document.querySelector('.rv-dots');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function perView() {
+    var w = track.clientWidth, cw = cards[0].getBoundingClientRect().width;
+    return Math.max(1, Math.round(w / (cw + 16)));
+  }
+  function pages() { return Math.max(1, cards.length - perView() + 1); }
+  function current() {
+    var cw = cards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+    return Math.round(track.scrollLeft / cw);
+  }
+  function goTo(i) {
+    var n = pages();
+    i = (i + n) % n;
+    track.scrollTo({ left: cards[i].offsetLeft - track.offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  function buildDots() {
+    dotsWrap.innerHTML = '';
+    for (var i = 0; i < pages(); i++) {
+      var b = document.createElement('button');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-label', 'Review ' + (i + 1));
+      (function (k) { b.addEventListener('click', function () { goTo(k); }); })(i);
+      dotsWrap.appendChild(b);
+    }
+    sync();
+  }
+  function sync() {
+    var c = Math.min(current(), pages() - 1);
+    dotsWrap.querySelectorAll('button').forEach(function (b, i) { b.setAttribute('aria-selected', i === c); });
+  }
+
+  document.querySelectorAll('.rv-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () { goTo(current() + parseInt(btn.getAttribute('data-dir'), 10)); });
+  });
+  track.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current() + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current() - 1); }
+  });
+  var t; track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(sync, 80); }, { passive: true });
+  var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(buildDots, 150); });
+
+  // gentle autoplay — pauses on hover, focus or touch
+  var paused = false, timer;
+  ['mouseenter', 'focusin', 'touchstart'].forEach(function (ev) { track.parentNode.addEventListener(ev, function () { paused = true; }, { passive: true }); });
+  ['mouseleave', 'focusout'].forEach(function (ev) { track.parentNode.addEventListener(ev, function () { paused = false; }); });
+  if (!reduce) timer = setInterval(function () { if (!paused && !document.hidden) goTo(current() + 1); }, 6000);
+
+  buildDots();
+})();
