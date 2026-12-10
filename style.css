@@ -396,3 +396,55 @@ footer a:hover{color:var(--yellow)}
   footer .wrap{grid-template-columns:1fr 1fr}
   footer .wrap > div:first-child{grid-column:1/-1}
 }
+
+/* ================= TESTIMONIALS ================= */
+.reviews{background:var(--soft);position:relative;overflow:hidden}
+.reviews::before{content:"“";position:absolute;right:-10px;top:-60px;font-family:var(--fh);font-size:420px;line-height:1;color:rgba(255,224,0,.25);pointer-events:none}
+.rv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:36px;position:relative}
+.rv-summary{background:#0B0B0B;color:#fff;border-radius:22px;padding:22px 24px;min-width:300px;position:relative;overflow:hidden}
+.rv-summary::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:repeating-linear-gradient(90deg,var(--yellow) 0 22px,transparent 22px 34px)}
+.rv-score{display:flex;align-items:center;gap:12px;margin-top:4px}
+.rv-score b{font-family:var(--fh);font-size:52px;line-height:1;font-weight:800}
+.rv-summary small{color:#9CA3AF;font-size:14px}
+.rv-sum-btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.rv-sum-btns .btn{min-height:42px;padding:0 16px;font-size:14px}
+.rv-summary .btn-dark{background:#222;border:1px solid #333}
+.rv-stars{color:var(--yellow);letter-spacing:2px;font-size:18px}
+
+.rv-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 44px)/3);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 2px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rv-track::-webkit-scrollbar{display:none}
+.rv-track:focus-visible{outline:3px solid var(--yellow);outline-offset:4px;border-radius:12px}
+.rv-card{scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px 24px 22px;display:flex;flex-direction:column;gap:16px;position:relative;transition:transform .25s,box-shadow .25s,border-color .25s}
+.rv-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:transparent}
+.rv-card::after{content:"";position:absolute;left:24px;right:24px;bottom:0;height:4px;border-radius:4px 4px 0 0;background:repeating-linear-gradient(90deg,var(--yellow) 0 16px,transparent 16px 26px);opacity:0;transition:opacity .25s}
+.rv-card:hover::after{opacity:1}
+.rv-top{display:flex;justify-content:space-between;align-items:center}
+.rv-q{width:34px;height:34px;fill:var(--yellow)}
+.rv-text{font-size:16px;line-height:1.65;color:var(--char);flex:1}
+.rv-who{display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px dashed var(--line)}
+.rv-av{width:46px;height:46px;border-radius:50%;background:var(--black);color:var(--yellow);display:grid;place-items:center;font-family:var(--fh);font-weight:800;font-size:20px;flex:none}
+.rv-who b{display:block;font-size:15.5px}
+.rv-who small{color:var(--grey);font-size:13.5px;line-height:1.35;display:block}
+.rv-tag{align-self:flex-start;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--soft);padding:6px 10px;border-radius:999px}
+
+.rv-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:8px}
+.rv-btn{width:48px;height:48px;border-radius:50%;border:2px solid var(--black);background:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.rv-btn:hover{background:var(--black);color:var(--yellow)}
+.rv-btn:active{transform:scale(.94)}
+.rv-btn svg{width:20px;height:20px}
+.rv-dots{display:flex;gap:8px}
+.rv-dots button{width:10px;height:10px;border-radius:999px;border:0;background:#cfd4da;cursor:pointer;padding:0;transition:width .25s,background .25s}
+.rv-dots button[aria-selected="true"]{width:28px;background:var(--black)}
+
+@media (max-width:1024px){
+  .rv-track{grid-auto-columns:calc((100% - 22px)/2)}
+}
+@media (max-width:860px){
+  .rv-head{flex-direction:column;align-items:stretch}
+  .rv-summary{min-width:0}
+}
+@media (max-width:560px){
+  .rv-track{grid-auto-columns:88%;gap:14px}
+  .rv-card{padding:22px 18px 18px}
+  .reviews::before{font-size:280px;top:-30px}
+}
